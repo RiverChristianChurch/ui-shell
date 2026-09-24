@@ -84,6 +84,12 @@
 .rcc-btn--accent:hover { opacity: 0.88; transform: translateY(-1px); }
 .rcc-btn--sm { padding: 8px 18px; font-size: 0.8rem; }
 
+/* ─── Inline text link ───
+   Brand-light link inside running copy (about, prayer, careers). Promoted from
+   three identical per-page copies in web on 2026-09-24. */
+.rcc-inline-link { color: var(--rcc-brand-light); text-decoration: none; font-weight: 600; }
+.rcc-inline-link:hover { text-decoration: underline; }
+
 /* ─── Hero ─── */
 .rcc-hero {
   /* Fill from the very top so the transparent nav/supra sit OVER the image.
