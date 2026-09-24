@@ -89,6 +89,7 @@
    three identical per-page copies in web on 2026-09-24. */
 .rcc-inline-link { color: var(--rcc-brand-light); text-decoration: none; font-weight: 600; }
 .rcc-inline-link:hover { text-decoration: underline; }
+.rcc-s-teal .rcc-inline-link, .rcc-s-brand .rcc-inline-link { color: var(--rcc-brand-soft); } /* brand-light is too dim on teal bands */
 
 /* ─── Hero ─── */
 .rcc-hero {
