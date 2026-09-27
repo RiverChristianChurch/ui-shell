@@ -49,6 +49,7 @@
   --rcc-ok: #34d399;
   --rcc-warn: #fbbf24;
   --rcc-pending: #9ca3af;
+  --rcc-danger: #f87171;                  /* failures/errors — louder than warn */
 
   /* Type — single family */
   --rcc-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;

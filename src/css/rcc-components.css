@@ -332,6 +332,7 @@
 .rcc-pill--ok { color: var(--rcc-ok); background: rgba(52, 211, 153, 0.1); }
 .rcc-pill--warn { color: var(--rcc-warn); background: rgba(251, 191, 36, 0.1); }
 .rcc-pill--pending { color: var(--rcc-pending); background: rgba(156, 163, 175, 0.1); }
+.rcc-pill--danger { color: var(--rcc-danger); background: rgba(248, 113, 113, 0.12); }
 .rcc-pill--brand { color: var(--rcc-brand-soft); background: var(--rcc-brand-tint); }
 .rcc-pill--accent { color: var(--rcc-accent); background: var(--rcc-accent-tint); }
 
@@ -410,11 +411,13 @@
 /* ─── DRAFT flag — invented copy awaiting Jason's review ───
    Block wrapper (dashed amber outline + corner chip) and an inline chip. */
 .rcc-draft {
-  position: relative; outline: 2px dashed var(--rcc-warn); outline-offset: 5px;
-  border-radius: var(--rcc-radius);
+  position: relative; outline: 2px dashed var(--rcc-warn); outline-offset: 0;
+  border-radius: var(--rcc-radius); box-sizing: border-box;
+  padding: 1.15rem 0.9rem 0.75rem; /* chip clears the first line; outline stays inside the box */
 }
 .rcc-draft::before {
   content: 'DRAFT — needs review'; position: absolute; top: -0.7rem; left: 0.75rem;
+  max-width: calc(100% - 1.5rem); overflow: hidden; text-overflow: ellipsis;
   background: var(--rcc-warn); color: var(--rcc-dark);
   font-size: 0.58rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
   padding: 2px 9px; border-radius: 999px; z-index: 3; white-space: nowrap;
@@ -441,6 +444,16 @@
   transition: opacity 0.15s ease, transform 0.15s ease; z-index: 70;
 }
 .rcc-draft-chip[data-note]:hover::after { opacity: 1; transform: translateY(0); }
+
+/* ─── Notice — a status message box (saved, no access, failed). NOT draft copy:
+   use .rcc-draft only for content awaiting review. ───────────────────────── */
+.rcc-notice {
+  border-left: 3px solid var(--rcc-brand-soft); border-radius: var(--rcc-radius);
+  background: rgba(255, 255, 255, 0.05); padding: 0.75rem 0.9rem; line-height: 1.5; box-sizing: border-box;
+}
+.rcc-notice--ok { border-left-color: var(--rcc-ok); background: rgba(52, 211, 153, 0.08); }
+.rcc-notice--warn { border-left-color: var(--rcc-warn); background: rgba(251, 191, 36, 0.08); }
+.rcc-notice--danger { border-left-color: var(--rcc-danger); background: rgba(248, 113, 113, 0.1); }
 
 /* ─── Stub / "coming soon" link — a link to a page on the plan that isn't built
    yet. Rendered by <RccLink> when the target route isn't ready: non-clickable,
